@@ -1,7 +1,7 @@
 import java.util.Set;
 import java.util.List;
-import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.ArrayList;
 import java.io.InputStream;
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
@@ -11,7 +11,7 @@ public class TextProcessor {
 
   private Set<String> stopWords = new HashSet<>();
 
-  // Initialize object
+  // initiate constructor 
   public TextProcessor() {
     loadStopWords();
   }
@@ -22,7 +22,7 @@ public class TextProcessor {
       .getClassLoader()
       .getResourceAsStream("stopwords.txt");
 
-    // Fail if file is null
+    // check is null
     if (inputStream == null) {
       throw new IllegalArgumentException("stopwords.txt not found in classpath resources");
     }
@@ -35,7 +35,7 @@ public class TextProcessor {
       while ((line = reader.readLine()) != null) {
         String cleanedWord = line.trim().toLowerCase();
 
-        System.out.println(cleanedWord);
+        // System.out.println(cleanedWord);
 
         if (!cleanedWord.isEmpty()) {
           stopWords.add(cleanedWord);
@@ -51,15 +51,17 @@ public class TextProcessor {
 
   public List<String> tokenize(String text){
 
-    // Fail if file is null
+    // check is null
     if (text == null) {
       throw new IllegalArgumentException("stopwords.txt not found in classpath resources");
     }
 
+    // Normalize input
     String normalizedText = text.toLowerCase();
     String[] rawTokens = normalizedText.split("[^a-zA-Z0-9]+");
     List<String> tokens = new ArrayList<>();
 
+    // loop through normalized words and add to list
     for (String token: rawTokens){
       if (token.isEmpty()) continue;
       if (stopWords.contains(token)) continue;
